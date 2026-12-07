@@ -21,15 +21,22 @@ test('keeps success and quality as optimization criteria', () => {
 });
 
 test('covers major token-cost sources without blind caps', () => {
-  for (const phrase of ['cached input', 'tool traffic', 'retries', 'stable prefixes', 'acceptance criteria']) {
+  for (const phrase of ['cache hit/miss', 'tool output', 'retries', 'stable prefixes', 'acceptance criteria']) {
     assert.ok(skill.toLowerCase().includes(phrase.toLowerCase()), 'missing: ' + phrase);
   }
   assert.match(skill, /Do not cap output blindly/);
   assert.match(skill, /Parallelize only independent work/);
 });
 
+test('proactively right-sizes relevant work and limits always-on overhead', () => {
+  assert.match(skill, /Apply lightweight habits silently/);
+  assert.match(skill, /For simple questions, answer directly without tools/);
+  assert.match(skill, /routine savings behavior invisible/);
+  assert.ok(existsSync(path.join(root, 'references/always-on.md')));
+});
+
 test('all routed references exist and package guides are populated', async () => {
-  for (const relative of ['references/platform-notes.md', 'references/evaluation.md']) {
+  for (const relative of ['references/platform-notes.md', 'references/evaluation.md', 'references/always-on.md']) {
     const file = path.join(root, relative);
     assert.ok(existsSync(file), 'missing: ' + relative);
     assert.ok((await readFile(file, 'utf8')).trim().length > 100);

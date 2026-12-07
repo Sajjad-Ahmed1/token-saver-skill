@@ -1,16 +1,16 @@
 # Token Saver
 
-A compact, provider-aware Agent Skill for reducing avoidable AI token use while keeping task quality intact.
+A compact, provider-aware Agent Skill that applies low-cost habits proactively on relevant work while keeping task quality intact.
 
-It improves on common token-saving checklists by diagnosing the source first, treating cost per successful task as the target, separating context-window management from billing, and requiring evidence before claiming savings. It also warns against blind output caps, unnecessary compaction or delegation, and copying settings between providers.
+It improves on common token-saving checklists by doing routine work with fewer unnecessary reads and tool-result tokens, treating cost per successful task as the target, separating context-window management from billing, and requiring evidence before claiming savings. It warns against blind output caps, unnecessary compaction or delegation, and copying settings between providers.
 
 ## Install
 
-Copy the SKILL.md file and its references folder into your agent's skills directory. Keep the folder named token-saver. The format follows the open Agent Skills SKILL.md convention; host-specific features vary.
+Copy the SKILL.md file and its references folder into your agent's skills directory. Keep the folder named token-saver. Claude selects a skill when its description fits the task; it cannot intercept or shrink every Claude request. For Claude Code only, the optional always-on snippet in references/always-on.md can apply light habits to more tasks, at the cost of extra instruction tokens on each task.
 
 ## Use
 
-Ask the agent to investigate high token usage, repeated context, cache misses, oversized tool results, or expensive retry loops. The skill points to platform notes and a lightweight evaluation guide only when needed.
+Use the skill for relevant coding, research, or document work; it should apply light savings silently and load detailed guidance only when needed. Ask for a focused diagnosis when investigating high usage, cache misses, oversized tool results, or expensive retry loops.
 
 ## Validate
 

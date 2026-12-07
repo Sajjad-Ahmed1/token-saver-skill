@@ -20,4 +20,6 @@ Change one major lever at a time when attribution matters. Keep a change only if
 3. **Too many retries:** when a low-cost setting fails the acceptance check, recommend comparing a higher setting on failures and count both attempts plus checker overhead.
 4. **Unknown provider:** when no usage data or provider is supplied, state the uncertainty and offer one low-risk workflow improvement; do not prescribe vendor-specific flags.
 5. **High-stakes task:** do not advise lowering quality controls or truncating output solely to cut tokens.
+6. **Routine task:** for a simple factual question or small edit, do the task directly without emitting a token audit or loading platform notes.
+7. **Optional always-on rule:** include its added instruction text in the baseline; keep it only if a representative task set shows lower cost per successful task with no unacceptable quality loss.
 
